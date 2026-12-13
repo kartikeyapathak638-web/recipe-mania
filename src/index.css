@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #fff4cc;
+  --color-card: #ffffff;
+  --color-text: #000000;
+  --color-accent: #ff5c39;
+  --color-yellow: #ffd23f;
+  --color-blue: #8fb3ff;
+  --color-mint: #7ee8a2;
+  --font-display: "Archivo Black", Impact, sans-serif;
+  --font-sans: "Space Grotesk", Arial, sans-serif;
+}
+
+/* thick border + hard offset shadow */
+@utility brutal {
+  border: 3px solid #000;
+  box-shadow: 6px 6px 0 #000;
+}
+
+/* lifts on hover, slams down on click */
+@utility press {
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+  &:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 #000; }
+  &:active { transform: translate(6px, 6px); box-shadow: 0 0 0 #000; }
+}
+
+:focus-visible { outline: 4px solid #2b4bff; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
